@@ -1,0 +1,39 @@
+{
+  "id": "/",
+  "name": "SafeRoute AI — Highway Safety & Early Warning",
+  "short_name": "SafeRoute AI",
+  "description": "Intelligent Highway Safety and Early Warning System for real-time hazard detection, advance driver alerts, and highway authority GIS incident response.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0f172a",
+  "background_color": "#020617",
+  "categories": [
+    "navigation",
+    "transportation",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
