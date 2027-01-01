@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.smartroute.app",
+        "sha256_cert_fingerprints": ["D0:9E:8B:62:89:18:00:8A:B4:A7:61:4B:87:CA:B4:95:2B:48:F6:4A:D6:34:6C:D1:50:0E:AC:9C:F1:68:4C:89"]
+      }
+    }]
