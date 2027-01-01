@@ -4,20 +4,25 @@ import {
   VolumeX,
   Shield,
   RotateCcw,
-  Radio,
+  LogOut,
 } from 'lucide-react';
 import { useHighway } from '../../context/HighwayContext';
+import { AuthUser } from '../../types/auth';
 
 export type MobileTab = 'hud' | 'map' | 'hazards' | 'authority';
 
 interface HeaderProps {
   activeTab: MobileTab;
   onTabChange: (tab: MobileTab) => void;
+  currentUser?: AuthUser | null;
+  onLogout?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   activeTab,
   onTabChange,
+  currentUser,
+  onLogout,
 }) => {
   const { driverState, toggleAudioMute, jumpToKm } = useHighway();
 
@@ -126,8 +131,24 @@ export const Header: React.FC<HeaderProps> = ({
           title="Reset test drive position to 1.8 km before KM 384+200 hazard"
         >
           <RotateCcw className="w-3.5 h-3.5 text-amber-400" />
-          <span className="hidden sm:inline">Reset Test</span>
+          <span className="hidden lg:inline">Reset Test</span>
         </button>
+
+        {/* Sign Out */}
+        {onLogout && (
+          <button
+            type="button"
+            onClick={onLogout}
+            className="min-w-[40px] min-h-[40px] sm:min-h-[44px] px-2.5 sm:px-3 py-2 text-xs font-semibold text-slate-200 bg-slate-800/90 hover:bg-red-950/70 hover:text-red-200 hover:border-red-500/40 border border-slate-700 rounded-xl flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap active:scale-95"
+            title={currentUser ? `Sign out (${currentUser.name})` : 'Sign out'}
+            aria-label="Sign out"
+          >
+            <LogOut className="w-4 h-4 shrink-0" />
+            <span className="hidden lg:inline max-w-[100px] truncate">
+              Sign out
+            </span>
+          </button>
+        )}
       </div>
     </header>
   );

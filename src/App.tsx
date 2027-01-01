@@ -8,16 +8,38 @@ import { AuthorityDashboardView } from './components/authority/AuthorityDashboar
 import { GisMap } from './components/gis/GisMap';
 import { ReportHazardModal } from './components/driver/ReportHazardModal';
 import { ToastContainer } from './components/common/ToastContainer';
+import { LoginView } from './components/auth/LoginView';
+import { AuthUser } from './types/auth';
 
 export default function App() {
+  const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
   const [activeTab, setActiveTab] = useState<MobileTab>('hud');
   const [isReportModalOpen, setIsReportModalOpen] = useState(false);
+
+  const handleLogin = (user: AuthUser) => {
+    setCurrentUser(user);
+    setActiveTab(user.role === 'authority' ? 'authority' : 'hud');
+  };
+
+  const handleLogout = () => {
+    setIsReportModalOpen(false);
+    setCurrentUser(null);
+  };
+
+  if (!currentUser) {
+    return <LoginView onLogin={handleLogin} />;
+  }
 
   return (
     <HighwayProvider>
       <div className="flex flex-col h-screen h-dvh max-h-screen max-h-dvh overflow-hidden bg-slate-950 text-slate-100 selection:bg-amber-500/30 selection:text-amber-200">
         {/* Mobile-Optimized Top Header */}
-        <Header activeTab={activeTab} onTabChange={setActiveTab} />
+        <Header
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+          currentUser={currentUser}
+          onLogout={handleLogout}
+        />
 
         {/* Main Content Area based on Active Tab */}
         <main className="flex-1 flex flex-col w-full overflow-y-auto overflow-x-hidden">
